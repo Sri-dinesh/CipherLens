@@ -270,7 +270,7 @@ test('LocalStorage persistence handles save, load, corrupt JSON, and clear safel
   assert.equal(loaded.notes.aes, 'Check MixColumns GF(2^8)');
 
   // Corrupt storage fallback
-  storeMap.set('cipherlens.learning.v1', '{not valid json!!!');
+  storeMap.set('cryptlens.learning.v1', '{not valid json!!!');
   assert.deepEqual(loadPersistedState(mockStorage), DEFAULT_PERSISTED_STATE);
 
   // Clear

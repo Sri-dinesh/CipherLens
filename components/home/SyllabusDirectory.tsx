@@ -179,7 +179,7 @@ export function SyllabusDirectory({ units }: Props) {
 
                 <div className="mt-5 border-t border-stone-200 pt-4 dark:border-zinc-800">
                   <Link
-                    href={`/algorithms?unit=${activeUnit.id}`}
+                    href={`/units/${activeUnit.id}`}
                     className="inline-flex h-10 items-center gap-2 rounded-md bg-[#0f3d33] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0b2e26] dark:bg-[#1b6352] dark:hover:bg-[#227964]"
                   >
                     <span>
@@ -248,7 +248,7 @@ export function SyllabusDirectory({ units }: Props) {
                     </ul>
                     <div>
                       <Link
-                        href={`/algorithms?unit=${unit.id}`}
+                        href={`/units/${unit.id}`}
                         className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-[#0f3d33] px-3.5 text-xs font-semibold text-white dark:bg-[#1b6352]"
                       >
                         <span>Explore {unit.shortTitle}</span>

@@ -1,6 +1,6 @@
-# CipherLens — Interactive Information Security Algorithm Visualizer
+# CryptLens — Interactive Information Security Algorithm Visualizer
 
-CipherLens is a visualization-first educational platform covering **56 Information Security and Cryptography algorithms and protocols** across **5 university curriculum units**. Every module runs 100% locally in the browser with validated user inputs, deterministic step-by-step execution traces, multiple levels of inspection detail, and local study persistence (`localStorage`).
+CryptLens is a visualization-first educational platform covering **56 Information Security and Cryptography algorithms and protocols** across **5 university curriculum units**. Every module runs 100% locally in the browser with validated user inputs, deterministic step-by-step execution traces, multiple levels of inspection detail, and local study persistence (`localStorage`).
 
 ## Curriculum Coverage (56 Modules)
 
@@ -34,25 +34,54 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Testing & Verification
 
 ```bash
-# Run deterministic algorithm & local persistence unit tests
+# Run algorithm, landing observatory, and SEO/discovery test suites
 npm test
 
-# Lint and production build (statically builds all 56 algorithm routes)
+# Lint and production build (statically generates all unit, guide, and 56 algorithm routes)
 npm run lint
 npm run build
 ```
 
-## Architecture Overview
+## SEO, Discovery & Environment Configuration
 
-- `lib/algorithms/types.ts`: Deterministic `ExecutionStep`, `ExecutionOutput`, `AlgorithmSpec`, and typed `VisualPayload` discriminated union.
-- `lib/algorithms/crypto-primitives.ts`, `sha-primitives.ts`, `number-helpers.ts`: Exact FIPS 46-3 DES, FIPS 197 AES-128, FIPS 180-4 SHA-1/SHA-256/SHA-512, Blowfish, and `BigInt` modular arithmetic primitives.
-- `lib/algorithms/unit1-*.ts` ... `unit5-protocols.ts`: Pure computation and input validation for all 56 modules.
-- `lib/algorithms/registry.ts`: Canonical ordered registry (`ALL_ALGORITHMS`, `CURRICULUM_UNITS`).
-- `components/visualizer/`: `AlgorithmWorkspace`, `PlaybackBar`, `StateInspector`, and lazy-loaded specialized renderers (`CipherGridRenderer`, `BlockModeRenderer`, `FeistelDesRenderer`, `AesStateRenderer`, `NumberTheoryRenderer`, `HashPipelineRenderer`, `SignatureFlowRenderer`, `ProtocolSequenceRenderer`).
-- `lib/storage.ts` & `components/providers/LearningProvider.tsx`: Versioned `localStorage` persistence for theme, bookmarks, recently viewed modules, completion markers, notes, custom inputs, and playback preferences.
+CryptLens serves canonical URLs anchored to `https://cryptlens.vercel.app` (`lib/seo/siteConfig.ts`). All 67 indexable routes (homepage, catalog, 5 unit hubs, all 56 algorithm visualizers, glossary, methodology, sources, and about) output `index, follow` metadata, `<link rel="canonical">`, Schema.org JSON-LD, OpenGraph/Twitter social cards, and Google Search Console verification metadata (`IxhpEchCtN13IET3Rco_2tzGFES6y4ta28iAQgLYIxU`). Preview/staging branches marked with `VERCEL_ENV=preview` or `NEXT_PUBLIC_APP_ENV=preview` emit `noindex` and `Disallow: /` so staging URLs never compete with production.
 
-## Adding a New Algorithm
+### Environment Variables
 
-1. Define an `AlgorithmSpec` object matching `lib/algorithms/types.ts` (validation, presets, optional `generateExample`, `execute` producing deterministic `ExecutionStep[]` mapped to one of the 8 `VisualPayload` types, and concise supporting reference).
-2. Append it to the appropriate unit file and ensure `registry.ts` includes it in `ALL_ALGORITHMS`.
-3. Add a unit test verifying its validation, preset execution, and cryptographic/mathematical invariants in `lib/algorithms/__tests__/algorithms.test.ts`.
+See `.env.example`:
+
+- `NEXT_PUBLIC_SITE_URL`: Canonical origin (defaults to `https://cryptlens.vercel.app`).
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: Overrides default Google Search Console token if rotated.
+- `NEXT_PUBLIC_BING_SITE_VERIFICATION`: Optional Bing Webmaster Tools verification token.
+- `INDEXNOW_KEY` and `INDEXNOW_ADMIN_SECRET`: Optional credentials for manual post-deploy submissions via `POST /api/indexnow` (never called automatically on build or page load).
+
+### Search Discovery Routes
+
+- `/sitemap.xml`: All 67 canonical indexable URLs (homepage, catalog, 5 unit pages, 56 algorithm labs, glossary, methodology, sources, about).
+- `/robots.txt`: `Allow: /` with explicit `Sitemap: https://cryptlens.vercel.app/sitemap.xml`.
+- `/feed.xml`: Valid RSS 2.0 feed covering every page, unit hub, and all 56 algorithm labs.
+- `/llms.txt` & `/llms-full.txt`: Registry-derived Markdown directory and full educational reference across all 56 algorithms and glossary terms.
+- `/opengraph-image`, `/algorithms/[slug]/opengraph-image`, `/icon`, `/apple-icon`, `/manifest.webmanifest`: Generated social cards, icons, and Web App Manifest.
+
+### Search Engine Submission (Owner Actions After Deploy)
+
+1. Verify `https://cryptlens.vercel.app/` in **Google Search Console** using the embedded HTML verification meta tag and submit `https://cryptlens.vercel.app/sitemap.xml` and `https://cryptlens.vercel.app/feed.xml`.
+2. Verify in **Bing Webmaster Tools** (or import directly from Google Search Console) and submit `https://cryptlens.vercel.app/sitemap.xml`.
+3. Optionally configure `INDEXNOW_KEY` + `INDEXNOW_ADMIN_SECRET` in production and host `<INDEXNOW_KEY>.txt` under `public/` before calling `POST /api/indexnow` manually after releases.
+
+## Maintaining Content & Ethical Growth
+
+### Adding Algorithms or Editorial Pages
+
+1. Define an `AlgorithmSpec` object matching `lib/algorithms/types.ts` and register it in `lib/algorithms/registry.ts`.
+2. Add primary NIST/RFC references, prerequisites, and glossary links in `lib/seo/standards.ts` (and new glossary entries in `lib/seo/glossary.ts` when needed).
+3. Update `EDITORIAL_DATES.curriculumVerified` in `lib/seo/siteConfig.ts` only when substantial content changes—never generate automated build-time `lastmod` stamps across unchanged pages.
+4. Add unit tests in `lib/algorithms/__tests__/algorithms.test.ts` and verify `npm test`, `npm run lint`, and `npm run build`.
+
+### Post-Deploy Validation Checklist
+
+- Verify `200 OK` on `/`, `/algorithms`, `/units/unit-1`..`/units/unit-5`, `/algorithms/caesar-cipher`, `/glossary`, `/about`, `/methodology`, `/sources`, `/sitemap.xml`, `/robots.txt`, `/feed.xml`, `/llms.txt`, and `/llms-full.txt`, plus `404` on `/algorithms/non-existent`.
+- Confirm raw initial HTML (with JavaScript disabled or via `curl`) contains `<meta name="google-site-verification" content="IxhpEchCtN13IET3Rco_2tzGFES6y4ta28iAQgLYIxU" />`, unique `<title>`, `<meta name="description">`, `<link rel="canonical">`, single `<h1>`, worked examples, and JSON-LD `<script type="application/ld+json">`.
+- Validate Schema.org JSON-LD in Schema Markup Validator / Google Rich Results Test and preview OpenGraph cards.
+- Check Core Web Vitals (LCP, INP, CLS) in Lighthouse / PageSpeed Insights across desktop and mobile (`320px`–`390px`).
+- Share legitimately with university CS/InfoSec educators, teaching assistants, and course resource lists; maintain accurate test vectors and act promptly on technical corrections.

@@ -243,7 +243,7 @@ function AlgorithmWorkspaceInner({ slug }: Props) {
             </Link>
             <span aria-hidden="true">/</span>
             <Link
-              href={`/algorithms?unit=${spec.unitId}`}
+              href={`/units/${spec.unitId}`}
               className="hover:text-sky-700 dark:hover:text-sky-400"
             >
               {spec.unitTitle.split(':')[0]}

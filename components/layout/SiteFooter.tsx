@@ -19,7 +19,7 @@ export function SiteFooter() {
               href="/"
               className="font-display text-base font-semibold tracking-tight text-[#0f2922] dark:text-zinc-100"
             >
-              CipherLens
+              CryptLens
             </Link>
             <span className="text-stone-400 dark:text-zinc-600" aria-hidden="true">·</span>
             <span className="text-xs text-stone-600 dark:text-zinc-400">
@@ -36,20 +36,44 @@ export function SiteFooter() {
             href="/algorithms"
             className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
           >
-            Algorithm library (56)
+            Algorithms (56)
           </Link>
           <Link
-            href="/#units"
+            href="/glossary"
             className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
           >
-            Syllabus units
+            Glossary
           </Link>
           <Link
-            href="/#how-it-works"
+            href="/about"
             className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
           >
-            How it works
+            About
           </Link>
+          <Link
+            href="/methodology"
+            className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
+          >
+            Methodology
+          </Link>
+          <Link
+            href="/sources"
+            className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
+          >
+            Sources
+          </Link>
+          <a
+            href="/feed.xml"
+            className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
+          >
+            RSS
+          </a>
+          <a
+            href="/llms.txt"
+            className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
+          >
+            llms.txt
+          </a>
 
           <button
             type="button"

@@ -2,6 +2,8 @@ import { ALL_ALGORITHMS, CURRICULUM_UNITS } from '@/lib/algorithms/registry';
 import { AlgorithmSpec } from '@/lib/algorithms/types';
 import { LandingView } from '@/components/home/LandingView';
 import type { SyllabusUnitPreview } from '@/components/home/SyllabusDirectory';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildHomeStructuredData } from '@/lib/seo/structuredData';
 
 function pickDiverseRepresentatives(
   unitAlgorithms: AlgorithmSpec[],
@@ -52,5 +54,10 @@ export default function HomePage() {
     };
   });
 
-  return <LandingView units={units} totalAlgorithms={ALL_ALGORITHMS.length} />;
+  return (
+    <>
+      <JsonLd data={buildHomeStructuredData(ALL_ALGORITHMS.length, CURRICULUM_UNITS)} />
+      <LandingView units={units} totalAlgorithms={ALL_ALGORITHMS.length} />
+    </>
+  );
 }

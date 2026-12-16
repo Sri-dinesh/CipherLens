@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 const NAV_LINKS = [
   { href: '/algorithms', label: 'Algorithms' },
   { href: '/#units', label: 'Units' },
+  { href: '/glossary', label: 'Glossary' },
   { href: '/#how-it-works', label: 'How it works' },
   { href: '/algorithms?view=progress', label: 'Progress' },
 ];
@@ -62,7 +63,7 @@ export function SiteHeader() {
           href="/"
           className="font-display text-xl font-semibold tracking-tight text-[#0f2922] whitespace-nowrap shrink-0 dark:text-[#f2f5f3]"
         >
-          CipherLens
+          CryptLens
         </Link>
 
         {/* Zone 2: Primary Navigation Links */}

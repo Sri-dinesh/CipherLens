@@ -17,7 +17,7 @@ export interface PersistedState {
   playbackPrefs: PlaybackPrefs;
 }
 
-const STORAGE_KEY = 'cipherlens.learning.v1';
+const STORAGE_KEY = 'cryptlens.learning.v1';
 const CURRENT_VERSION = 1;
 
 export const DEFAULT_PERSISTED_STATE: PersistedState = {

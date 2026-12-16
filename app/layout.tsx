@@ -4,6 +4,7 @@ import './globals.css';
 import { LearningProvider } from '@/components/providers/LearningProvider';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { buildRootMetadata } from '@/lib/seo/metadata';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -26,23 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'CipherLens — See Information Security Algorithms Step by Step',
-  description:
-    'Interactive step-by-step observatory for 56 Information Security algorithms: Caesar, Playfair, AES, DES, RSA, SHA-256, digital signatures, certificates, and TLS.',
-  openGraph: {
-    title: 'CipherLens — See Information Security Algorithms Step by Step',
-    description:
-      'Run, pause, rewind, and inspect 56 Information Security algorithms across five university curriculum units directly in your browser.',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'CipherLens — See Information Security Algorithms Step by Step',
-    description:
-      'Explore classical ciphers, AES, RSA, SHA, digital signatures, and security protocols through interactive step-by-step visualizations.',
-  },
-};
+export const metadata: Metadata = buildRootMetadata();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
