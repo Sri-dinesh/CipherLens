@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
-import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { DM_Sans, Fraunces, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { LearningProvider } from '@/components/providers/LearningProvider';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['600', '700'],
+  weight: ['500', '600', '700'],
   variable: '--font-display',
   display: 'swap',
 });
@@ -27,20 +27,20 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'CipherLens — Interactive Information Security Visualizations',
+  title: 'CipherLens — See Information Security Algorithms Step by Step',
   description:
-    'Step-by-step interactive visualizations for 56 Information Security and Cryptography algorithms across Classical Ciphers, Block Ciphers, Number Theory, Hash Functions, and Network Security.',
+    'Interactive step-by-step observatory for 56 Information Security algorithms: Caesar, Playfair, AES, DES, RSA, SHA-256, digital signatures, certificates, and TLS.',
   openGraph: {
-    title: 'CipherLens — Interactive Information Security Visualizations',
+    title: 'CipherLens — See Information Security Algorithms Step by Step',
     description:
-      'Step-by-step interactive visualizations for 56 Information Security and Cryptography algorithms across five university curriculum units.',
+      'Run, pause, rewind, and inspect 56 Information Security algorithms across five university curriculum units directly in your browser.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CipherLens — Interactive Information Security Visualizations',
+    title: 'CipherLens — See Information Security Algorithms Step by Step',
     description:
-      'Step-by-step interactive visualizations for 56 Information Security and Cryptography algorithms.',
+      'Explore classical ciphers, AES, RSA, SHA, digital signatures, and security protocols through interactive step-by-step visualizations.',
   },
 };
 
@@ -49,15 +49,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`${fraunces.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100"
+        className="min-h-screen flex flex-col bg-[#fafaf7] text-[#11241f] antialiased dark:bg-[#0b1110] dark:text-[#eef2f0]"
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#0f3d33] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
         <LearningProvider>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
           <SiteFooter />
         </LearningProvider>
       </body>

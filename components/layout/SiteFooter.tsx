@@ -6,47 +6,69 @@ import { Moon, Sun, Trash2 } from 'lucide-react';
 import { useLearning } from '@/components/providers/LearningProvider';
 
 export function SiteFooter() {
-  const { state, toggleTheme, clearAllData } = useLearning();
+  const { state, hydrated, toggleTheme, clearAllData } = useLearning();
   const [confirmClear, setConfirmClear] = useState(false);
+  const isDark = hydrated ? state.theme === 'dark' : false;
 
   return (
-    <footer className="border-t border-slate-200 bg-white py-8 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-      <div className="mx-auto flex max-w-[1380px] flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <div className="space-y-1">
-          <p className="font-medium text-slate-800 dark:text-slate-200">
-            CipherLens — Interactive Information Security Visualizations
-          </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Educational notice: Teaching implementations use small parameters and readable step states. Never use legacy algorithms or teaching code to protect production data.
+    <footer className="border-t border-stone-200 bg-[#f5f4ef] py-10 text-sm text-stone-600 dark:border-zinc-800 dark:bg-[#090e0d] dark:text-zinc-400">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+        <div className="max-w-xl space-y-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/"
+              className="font-display text-base font-semibold tracking-tight text-[#0f2922] dark:text-zinc-100"
+            >
+              CipherLens
+            </Link>
+            <span className="text-stone-400 dark:text-zinc-600" aria-hidden="true">·</span>
+            <span className="text-xs text-stone-600 dark:text-zinc-400">
+              Interactive Information Security observatory for university learners.
+            </span>
+          </div>
+          <p className="text-xs leading-relaxed text-stone-500 dark:text-zinc-500">
+            Educational notice: Visualizations use readable parameters and transparent step states for instruction. Never use legacy ciphers or teaching implementations to protect production secrets.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs shrink-0">
           <Link
             href="/algorithms"
-            className="text-xs font-medium text-slate-700 hover:text-sky-700 whitespace-nowrap dark:text-slate-300 dark:hover:text-sky-400"
+            className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
           >
-            All 56 Algorithms
+            Algorithm library (56)
+          </Link>
+          <Link
+            href="/#units"
+            className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
+          >
+            Syllabus units
+          </Link>
+          <Link
+            href="/#how-it-works"
+            className="font-medium text-stone-700 hover:text-[#0f3d33] hover:underline underline-offset-4 whitespace-nowrap dark:text-zinc-300 dark:hover:text-[#d9a452]"
+          >
+            How it works
           </Link>
 
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={state.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 whitespace-nowrap dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-stone-200 bg-white px-2.5 font-medium text-stone-700 transition-colors hover:bg-stone-100 whitespace-nowrap dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
           >
-            {state.theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            <span>{state.theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
+            {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            <span>{isDark ? 'Light theme' : 'Dark theme'}</span>
           </button>
 
           {!confirmClear ? (
             <button
               type="button"
               onClick={() => setConfirmClear(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-rose-300 hover:text-rose-700 whitespace-nowrap dark:border-slate-800 dark:text-slate-400 dark:hover:border-rose-800 dark:hover:text-rose-400"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-stone-200 bg-white px-2.5 font-medium text-stone-600 transition-colors hover:border-rose-300 hover:text-rose-700 whitespace-nowrap dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-rose-800 dark:hover:text-rose-400"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              <span>Clear Saved Data</span>
+              <span>Reset local progress</span>
             </button>
           ) : (
             <div className="flex items-center gap-1.5">
@@ -56,14 +78,14 @@ export function SiteFooter() {
                   clearAllData();
                   setConfirmClear(false);
                 }}
-                className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 whitespace-nowrap"
+                className="h-8 rounded-md bg-rose-700 px-3 font-semibold text-white hover:bg-rose-800 whitespace-nowrap"
               >
-                Confirm Reset
+                Confirm reset
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmClear(false)}
-                className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="h-8 rounded-md border border-stone-200 bg-white px-2.5 font-medium text-stone-700 hover:bg-stone-100 whitespace-nowrap dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Cancel
               </button>

@@ -413,8 +413,9 @@ export const desRoundFunctionSpec: AlgorithmSpec = {
   ],
   defaultInputs: { left: 'CC00CCFF', right: 'F0AAF0AA', subkey: '1B02EFFC7072' },
   presets: [
+    { name: 'Simple Single-Bit Test (R=1)', description: 'Easy-to-trace Expansion E on a single active bit', values: { left: '00000000', right: '00000001', subkey: '000000000000' } },
     { name: 'FIPS Round 1 State', description: 'Round 1 inputs from NIST test vector', values: { left: 'CC00CCFF', right: 'F0AAF0AA', subkey: '1B02EFFC7072' } },
-    { name: 'Zero R with Subkey', description: 'Shows Expansion E duplicating bits', values: { left: '01234567', right: '00000001', subkey: 'FFFFFFFFFFFF' } },
+    { name: 'Zero L with All-1s Subkey', description: 'Shows Expansion E + full key XOR', values: { left: '01234567', right: '00000001', subkey: 'FFFFFFFFFFFF' } },
   ],
   generateExample: () => ({ left: '14A7D678', right: '18CA18AD', subkey: '79AED9DBC9E5' }),
   legend: DES_LEGEND,

@@ -58,11 +58,12 @@ export const caesarCipherSpec: AlgorithmSpec = {
       ],
     },
   ],
-  defaultInputs: { text: 'NETWORK', shift: '3', mode: 'encrypt' },
+  defaultInputs: { text: 'HELLO', shift: '3', mode: 'encrypt' },
   presets: [
-    { name: 'Classic Shift 3', description: 'Julius Caesar standard shift of 3', values: { text: 'NETWORK', shift: '3', mode: 'encrypt' } },
+    { name: 'Classic Shift 3 (HELLO)', description: 'Julius Caesar standard shift of 3 → KHOOR', values: { text: 'HELLO', shift: '3', mode: 'encrypt' } },
+    { name: 'NETWORK (+3)', description: 'Shifts each letter forward by 3 → QHWZRUN', values: { text: 'NETWORK', shift: '3', mode: 'encrypt' } },
     { name: 'ROT13', description: 'Self-inverse shift of 13', values: { text: 'CIPHER', shift: '13', mode: 'encrypt' } },
-    { name: 'Decrypt Example', description: 'Recover plaintext from shift 5', values: { text: 'HTIJ', shift: '5', mode: 'decrypt' } },
+    { name: 'Decrypt Example', description: 'Recover plaintext from shift 3', values: { text: 'KHOOR', shift: '3', mode: 'decrypt' } },
   ],
   generateExample: () => {
     const words = ['SECURITY', 'CRYPTO', 'PRIVACY', 'MODULO', 'PROTOCOL'];
@@ -122,7 +123,7 @@ export const caesarCipherSpec: AlgorithmSpec = {
         outputTokens: chars.map((_, idx) => ({ id: `out-${idx}`, label: '?', state: 'idle' })),
         grid: {
           title: 'Substitution Mapping (A–Z)',
-          headers: ALPHABET.slice(0, 13).split(''),
+          rowHeaders: ['Plain A–M', 'Cipher', 'Plain N–Z', 'Cipher'],
           cells: [
             ALPHABET.slice(0, 13).split('').map((c) => ({ id: `p-${c}`, value: c, highlight: 'muted' })),
             shiftedAlphabet.slice(0, 13).map((c, idx) => ({ id: `c-${idx}`, value: c, highlight: 'secondary' })),
@@ -177,6 +178,7 @@ export const caesarCipherSpec: AlgorithmSpec = {
           })),
           grid: {
             title: 'Alphabet Mapping Table',
+            rowHeaders: ['Plain A–M', 'Cipher', 'Plain N–Z', 'Cipher'],
             cells: [
               ALPHABET.slice(0, 13).split('').map((c, j) => ({
                 id: `p-${j}`,
@@ -274,15 +276,15 @@ export const monoalphabeticCipherSpec: AlgorithmSpec = {
     },
   ],
   defaultInputs: {
-    text: 'SECURITY',
+    text: 'HELLO',
     key: 'QWERTYUIOPASDFGHJKLZXCVBNM',
     mode: 'encrypt',
   },
   presets: [
     {
-      name: 'QWERTY Keyboard Map',
-      description: 'Keyboard-row substitution permutation',
-      values: { text: 'SECURITY', key: 'QWERTYUIOPASDFGHJKLZXCVBNM', mode: 'encrypt' },
+      name: 'HELLO (QWERTY Map)',
+      description: 'Notice LL maps to SS (frequency leak!)',
+      values: { text: 'HELLO', key: 'QWERTYUIOPASDFGHJKLZXCVBNM', mode: 'encrypt' },
     },
     {
       name: 'Atbash (Reversed)',
@@ -340,7 +342,8 @@ export const monoalphabeticCipherSpec: AlgorithmSpec = {
         inputTokens: chars.map((c, i) => ({ id: `in-${i}`, label: c, state: 'idle' })),
         outputTokens: chars.map((_, i) => ({ id: `out-${i}`, label: '?', state: 'idle' })),
         grid: {
-          title: 'Bijection Table (Row 1: Plain, Row 2: Cipher)',
+          title: 'Bijection Table (Plain ↔ Cipher)',
+          rowHeaders: ['Plain A–M', 'Cipher', 'Plain N–Z', 'Cipher'],
           cells: [
             ALPHABET.slice(0, 13).split('').map((c, i) => ({ id: `p1-${i}`, value: c, highlight: 'muted' })),
             key.slice(0, 13).split('').map((c, i) => ({ id: `k1-${i}`, value: c, highlight: 'secondary' })),
@@ -385,6 +388,7 @@ export const monoalphabeticCipherSpec: AlgorithmSpec = {
           })),
           grid: {
             title: 'Bijection Lookup',
+            rowHeaders: ['Plain A–M', 'Cipher', 'Plain N–Z', 'Cipher'],
             cells: [
               ALPHABET.slice(0, 13).split('').map((c, i) => ({
                 id: `p1-${i}`,
@@ -560,6 +564,8 @@ export const playfairCipherSpec: AlgorithmSpec = {
       q2?: { r: number; c: number }
     ) => ({
       title: '5×5 Key Square (I/J merged)',
+      headers: ['Col 0', 'Col 1', 'Col 2', 'Col 3', 'Col 4'],
+      rowHeaders: ['Row 0', 'Row 1', 'Row 2', 'Row 3', 'Row 4'],
       cells: matrix.map((row, r) =>
         row.map((val, c) => {
           const isSrc = (p1 && p1.r === r && p1.c === c) || (p2 && p2.r === r && p2.c === c);
@@ -806,6 +812,8 @@ export const hillCipherSpec: AlgorithmSpec = {
         outputTokens: pairs.map((_, i) => ({ id: `out-${i}`, label: '??', state: 'idle' })),
         grid: {
           title: isDecrypt ? 'Inverse Key Matrix K⁻¹ (mod 26)' : 'Key Matrix K (mod 26)',
+          headers: ['Col 0', 'Col 1'],
+          rowHeaders: ['Row 0', 'Row 1'],
           cells: activeMat.map((row, r) =>
             row.map((v, c) => ({ id: `k-${r}-${c}`, value: String(v), highlight: 'secondary' as const }))
           ),
@@ -858,6 +866,8 @@ export const hillCipherSpec: AlgorithmSpec = {
           })),
           grid: {
             title: isDecrypt ? 'Active Matrix K⁻¹' : 'Active Matrix K',
+            headers: ['Col 0', 'Col 1'],
+            rowHeaders: ['Row 0', 'Row 1'],
             cells: activeMat.map((row, r) =>
               row.map((v, c) => ({ id: `k-${r}-${c}`, value: String(v), highlight: 'primary' as const }))
             ),
@@ -934,9 +944,10 @@ export const polyalphabeticCipherSpec: AlgorithmSpec = {
       ],
     },
   ],
-  defaultInputs: { text: 'CRYPTOGRAPHY', key: 'LOCK', mode: 'encrypt' },
+  defaultInputs: { text: 'HELLO', key: 'KEY', mode: 'encrypt' },
   presets: [
-    { name: 'Autokey with LOCK', description: 'Non-repeating keystream using plaintext tail', values: { text: 'CRYPTOGRAPHY', key: 'LOCK', mode: 'encrypt' } },
+    { name: 'Simple Autokey (HELLO + KEY)', description: 'Keystream becomes K E Y H E', values: { text: 'HELLO', key: 'KEY', mode: 'encrypt' } },
+    { name: 'CRYPTOGRAPHY + LOCK', description: 'Longer primer example', values: { text: 'CRYPTOGRAPHY', key: 'LOCK', mode: 'encrypt' } },
     { name: 'Attack Example', description: 'Short primer with running plaintext key', values: { text: 'ATTACKATDAWN', key: 'QUEEN', mode: 'encrypt' } },
   ],
   generateExample: () => ({ text: 'POLYAPHABETIC', key: 'PRIME', mode: 'encrypt' }),
@@ -1094,10 +1105,11 @@ export const vigenereCipherSpec: AlgorithmSpec = {
       ],
     },
   ],
-  defaultInputs: { text: 'WEAREDISCOVERED', key: 'DECEPTIVE', mode: 'encrypt' },
+  defaultInputs: { text: 'ATTACKATDAWN', key: 'LEMON', mode: 'encrypt' },
   presets: [
-    { name: 'Classic Deceptive', description: 'Textbook Vigenère benchmark', values: { text: 'WEAREDISCOVERED', key: 'DECEPTIVE', mode: 'encrypt' } },
-    { name: 'Short Key LEMON', description: 'ATTACKATDAWN with LEMON', values: { text: 'ATTACKATDAWN', key: 'LEMON', mode: 'encrypt' } },
+    { name: 'Classic LEMON + ATTACKATDAWN', description: 'Most famous textbook Vigenère example → LXFOPVEFRNHR', values: { text: 'ATTACKATDAWN', key: 'LEMON', mode: 'encrypt' } },
+    { name: 'Quick Start (HELLO + KEY)', description: '5-letter message with 3-letter key → RIJVS', values: { text: 'HELLO', key: 'KEY', mode: 'encrypt' } },
+    { name: 'DECEPTIVE + WEAREDISCOVERED', description: 'Extended textbook benchmark', values: { text: 'WEAREDISCOVERED', key: 'DECEPTIVE', mode: 'encrypt' } },
   ],
   generateExample: () => ({ text: 'INFORMATIONSEC', key: 'CIPHER', mode: 'encrypt' }),
   legend: DEFAULT_LEGEND,
@@ -1255,9 +1267,10 @@ export const vernamCipherSpec: AlgorithmSpec = {
     { key: 'text', label: 'Plaintext (ASCII)', type: 'text', placeholder: 'HELLO' },
     { key: 'key', label: 'Key Stream (ASCII, repeats if shorter)', type: 'text', placeholder: 'XMCKL' },
   ],
-  defaultInputs: { text: 'HELLO', key: 'XMCKL' },
+  defaultInputs: { text: 'CAT', key: 'KEY' },
   presets: [
-    { name: 'Bitwise ASCII XOR', description: '5-byte plaintext with 5-byte key', values: { text: 'HELLO', key: 'XMCKL' } },
+    { name: 'Simple 3-Byte XOR (CAT + KEY)', description: 'Easy-to-trace 8-bit ASCII XOR', values: { text: 'CAT', key: 'KEY' } },
+    { name: 'Bitwise ASCII XOR (HELLO + XMCKL)', description: '5-byte plaintext with 5-byte key', values: { text: 'HELLO', key: 'XMCKL' } },
     { name: 'Repeating Key Stream', description: 'Demonstrates short key cycling', values: { text: 'CRYPTO', key: 'KEY' } },
   ],
   generateExample: () => ({ text: 'VERNAM', key: 'QAZWSX' }),
@@ -1421,10 +1434,11 @@ export const oneTimePadSpec: AlgorithmSpec = {
       ],
     },
   ],
-  defaultInputs: { text: 'SECRET', key: 'XMCKLZ', mode: 'encrypt' },
+  defaultInputs: { text: 'HELLO', key: 'XMCKL', mode: 'encrypt' },
   presets: [
+    { name: 'Classic HELLO + XMCKL', description: 'Standard 5-letter textbook OTP → EQNVZ', values: { text: 'HELLO', key: 'XMCKL', mode: 'encrypt' } },
     { name: 'Valid 6-Letter Pad', description: 'Random key matching message length', values: { text: 'SECRET', key: 'XMCKLZ', mode: 'encrypt' } },
-    { name: 'Decrypt Pad', description: 'Recover SECRET from ciphertext POOCDE', values: { text: 'POOCDE', key: 'XMCKLZ', mode: 'decrypt' } },
+    { name: 'Decrypt Pad', description: 'Recover HELLO from ciphertext EQNVZ', values: { text: 'EQNVZ', key: 'XMCKL', mode: 'decrypt' } },
   ],
   generateExample: () => {
     const words = ['CIPHER', 'SHANNON', 'RANDOM', 'SECRECY'];
@@ -1578,10 +1592,11 @@ export const railFenceCipherSpec: AlgorithmSpec = {
       ],
     },
   ],
-  defaultInputs: { text: 'MEETMEAFTERTHEPARTY', rails: '3', mode: 'encrypt' },
+  defaultInputs: { text: 'HELLOWORLD', rails: '3', mode: 'encrypt' },
   presets: [
-    { name: '3 Rails Classic', description: 'Standard zig-zag across 3 rails', values: { text: 'MEETMEAFTERTHEPARTY', rails: '3', mode: 'encrypt' } },
-    { name: '4 Rails Decrypt', description: 'Reconstruct zig-zag from ciphertext', values: { text: 'WECRLTEERDSOEEFEAOCAIVDEN', rails: '3', mode: 'decrypt' } },
+    { name: '3 Rails Simple (HELLOWORLD)', description: 'Crisp 10-letter 3-rail zig-zag → HOLELWRDLO', values: { text: 'HELLOWORLD', rails: '3', mode: 'encrypt' } },
+    { name: '3 Rails Classic', description: 'Standard zig-zag on MEETMEAFTERTHEPARTY', values: { text: 'MEETMEAFTERTHEPARTY', rails: '3', mode: 'encrypt' } },
+    { name: '3 Rails Decrypt', description: 'Reconstruct WEAREDISCOVERED from ciphertext', values: { text: 'WECRLTEERDSOEEFEAOCAIVDEN', rails: '3', mode: 'decrypt' } },
   ],
   generateExample: () => ({ text: 'TRANSPOSITION', rails: '4', mode: 'encrypt' }),
   legend: DEFAULT_LEGEND,
@@ -1875,8 +1890,9 @@ export const rowTranspositionCipherSpec: AlgorithmSpec = {
       ],
     },
   ],
-  defaultInputs: { text: 'ATTACKPOSTPONEDUNTIL', key: '43125', mode: 'encrypt' },
+  defaultInputs: { text: 'ATTACKATDAWN', key: '3142', mode: 'encrypt' },
   presets: [
+    { name: 'Simple 3×4 Grid (Key 3142)', description: '12 letters cleanly arranged in 3 rows × 4 cols', values: { text: 'ATTACKATDAWN', key: '3142', mode: 'encrypt' } },
     { name: 'Numeric Key 43125', description: '5-column grid padded with X', values: { text: 'ATTACKPOSTPONEDUNTIL', key: '43125', mode: 'encrypt' } },
     { name: 'Keyword ZEBRA', description: 'Alphabetic column ranking', values: { text: 'CRYPTOGRAPHYISFUN', key: 'ZEBRA', mode: 'encrypt' } },
   ],
@@ -2130,8 +2146,9 @@ export const productCipherSpec: AlgorithmSpec = {
       ],
     },
   ],
-  defaultInputs: { text: 'SECURITYLAB', shift: '4', transKey: '3142', mode: 'encrypt' },
+  defaultInputs: { text: 'HELLOWORLD', shift: '3', transKey: '3142', mode: 'encrypt' },
   presets: [
+    { name: 'Shift +3 & Key 3142 (HELLOWORLD)', description: 'Easy Caesar +3 confusion then 4-column diffusion', values: { text: 'HELLOWORLD', shift: '3', transKey: '3142', mode: 'encrypt' } },
     { name: 'Shift 4 + Key 3142', description: 'Confusion followed by 4-column diffusion', values: { text: 'SECURITYLAB', shift: '4', transKey: '3142', mode: 'encrypt' } },
     { name: 'Decrypt Reverse Order', description: 'Undoes Transposition first, then Substitution', values: { text: 'IGYPMVEPCFXB', shift: '4', transKey: '3142', mode: 'decrypt' } },
   ],

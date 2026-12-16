@@ -107,7 +107,7 @@ function buildModeSpec(
   supporting: AlgorithmSpec['supporting']
 ): AlgorithmSpec {
   const requiresIv = modeName !== 'ECB';
-  const defaultIv = modeName === 'CTR' ? 'F0F1F200' : 'A1B2C3D4';
+  const defaultIv = '00000001';
 
   const fields: AlgorithmSpec['fields'] = [
     {
@@ -151,8 +151,8 @@ function buildModeSpec(
       },
       {
         name: 'Distinct Message',
-        description: 'Encrypts "INFO_SECURITY"',
-        values: { text: 'INFOSECURITY', key: 'SEC9', ...(requiresIv ? { iv: '12345678' } : {}) },
+        description: 'Encrypts "INFOSECURITY"',
+        values: { text: 'INFOSECURITY', key: 'SEC9', ...(requiresIv ? { iv: modeName === 'CTR' ? 'F0F1F200' : 'A1B2C3D4' } : {}) },
       },
     ],
     generateExample: () => ({

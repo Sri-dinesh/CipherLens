@@ -309,50 +309,70 @@ function AlgorithmWorkspaceInner({ slug }: Props) {
       {/* Main Workspace Grid: Left/Top = Stage + Explanation + Controls; Right = Inputs + Summary */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Primary Column (8 cols on lg) */}
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           {/* 1. Interactive Visualization Stage */}
           <section
             aria-label="Interactive visualization stage"
             className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900"
           >
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-slate-800">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span className="font-semibold text-slate-800 dark:text-slate-200">
-                  {activeStep.phase}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{activeStep.operation}</span>
+            <div className="mb-4 space-y-2.5 border-b border-slate-100 pb-3 dark:border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="rounded-md bg-sky-100 px-2 py-0.5 font-mono text-[11px] font-bold text-sky-900 tabular-nums dark:bg-sky-950/70 dark:text-sky-200">
+                    Step {safeStepIdx + 1} / {steps.length}
+                  </span>
+                  <span className="font-semibold text-slate-800 dark:text-slate-200">
+                    {activeStep.phase}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{activeStep.operation}</span>
+                </div>
+
+                {/* Detail Level Segmented Control */}
+                <div
+                  role="group"
+                  aria-label="Visualization detail level"
+                  className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-950"
+                >
+                  {(
+                    [
+                      { id: 'overview', label: 'Overview' },
+                      { id: 'round', label: 'Phase' },
+                      { id: 'operation', label: 'Operation' },
+                      { id: 'inspector', label: 'Inspector' },
+                    ] as { id: DetailLevel; label: string }[]
+                  ).map((lvl) => (
+                    <button
+                      key={lvl.id}
+                      type="button"
+                      onClick={() => updatePlaybackPrefs({ detailLevel: lvl.id })}
+                      className={cn(
+                        'rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap',
+                        detailLevel === lvl.id
+                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-slate-50'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                      )}
+                    >
+                      {lvl.label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              {/* Detail Level Segmented Control */}
-              <div
-                role="group"
-                aria-label="Visualization detail level"
-                className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-950"
+              <svg
+                viewBox="0 0 100 2"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="h-1 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
               >
-                {(
-                  [
-                    { id: 'overview', label: 'Overview' },
-                    { id: 'round', label: 'Phase' },
-                    { id: 'operation', label: 'Operation' },
-                    { id: 'inspector', label: 'Inspector' },
-                  ] as { id: DetailLevel; label: string }[]
-                ).map((lvl) => (
-                  <button
-                    key={lvl.id}
-                    type="button"
-                    onClick={() => updatePlaybackPrefs({ detailLevel: lvl.id })}
-                    className={cn(
-                      'rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap',
-                      detailLevel === lvl.id
-                        ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-slate-50'
-                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-                    )}
-                  >
-                    {lvl.label}
-                  </button>
-                ))}
-              </div>
+                <rect
+                  x="0"
+                  y="0"
+                  width={steps.length > 0 ? ((safeStepIdx + 1) / steps.length) * 100 : 100}
+                  height="2"
+                  className="fill-sky-600 transition-all duration-200 dark:fill-sky-400"
+                />
+              </svg>
             </div>
 
             <VisualizationStage
@@ -386,6 +406,9 @@ function AlgorithmWorkspaceInner({ slug }: Props) {
             aria-label="Current step explanation"
             className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900"
           >
+            <div className="mb-1 text-[11px] font-semibold tracking-wider text-sky-700 uppercase dark:text-sky-400">
+              What Happens In Step {safeStepIdx + 1}
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-50" data-testid="step-title">
                 {activeStep.title}
@@ -470,7 +493,7 @@ function AlgorithmWorkspaceInner({ slug }: Props) {
         </div>
 
         {/* Right / Secondary Column (4 cols on lg): 4. Dynamic Inputs + Summary + Supporting */}
-        <aside className="space-y-4 lg:col-span-4">
+        <aside className="min-w-0 space-y-4 lg:col-span-4">
           {/* Dynamic Input Panel */}
           <section
             aria-label="Algorithm inputs"
@@ -620,9 +643,9 @@ function AlgorithmWorkspaceInner({ slug }: Props) {
                 </div>
               </div>
               {execution.summary.metrics.map((m) => (
-                <div key={m.label} className="flex justify-between gap-2 pt-1 text-xs">
-                  <span className="text-slate-500 dark:text-slate-400">{m.label}</span>
-                  <span className="break-all text-right font-semibold text-slate-800 dark:text-slate-200">
+                <div key={m.label} className="flex min-w-0 justify-between gap-2 pt-1 text-xs">
+                  <span className="shrink-0 text-slate-500 dark:text-slate-400">{m.label}</span>
+                  <span className="min-w-0 break-all text-right font-semibold text-slate-800 dark:text-slate-200">
                     {m.value}
                   </span>
                 </div>

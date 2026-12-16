@@ -18,7 +18,7 @@ export default function NumberTheoryRenderer({ visual, detailLevel, instantMode 
   return (
     <div className="space-y-4" data-testid="number-theory-renderer">
       {visual.equation && (
-        <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs font-medium text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+        <div className="rounded-lg border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 font-mono text-sm font-semibold text-sky-950 dark:border-sky-800/80 dark:bg-sky-950/35 dark:text-sky-100">
           {visual.equation}
         </div>
       )}
@@ -46,44 +46,52 @@ export default function NumberTheoryRenderer({ visual, detailLevel, instantMode 
       )}
 
       {visual.parties && (
-        <div className="grid gap-3 md:grid-cols-2">
-          {visual.parties.map((party) => (
-            <motion.div
-              key={party.name}
-              layout={!instantMode}
-              transition={{ duration: dur }}
-              className={cn(
-                'rounded-lg border p-3',
-                party.active
-                  ? 'border-sky-500 bg-sky-50/60 dark:border-sky-500 dark:bg-sky-950/40'
-                  : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60'
-              )}
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{party.name}</span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">{party.role}</span>
-              </div>
-              <div className="mt-2.5 space-y-1.5 font-mono text-xs">
-                {party.values.map((v) => (
-                  <div
-                    key={v.label}
-                    className={cn(
-                      'flex items-center justify-between rounded border px-2.5 py-1',
-                      v.secret
-                        ? 'border-amber-300 bg-amber-50/70 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
-                        : 'border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200'
-                    )}
-                  >
-                    <span className="inline-flex items-center gap-1">
-                      {v.secret && <Lock className="h-3 w-3 text-amber-600 dark:text-amber-400" />}
-                      {v.label}
-                    </span>
-                    <span className="font-semibold">{v.value}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+            <span className="inline-flex items-center gap-1.5 font-medium text-amber-800 dark:text-amber-300">
+              <Lock className="h-3 w-3" /> Private / Secret values never leave their owner&apos;s device
+            </span>
+            <span>Public values travel openly between parties</span>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {visual.parties.map((party) => (
+              <motion.div
+                key={party.name}
+                layout={!instantMode}
+                transition={{ duration: dur }}
+                className={cn(
+                  'rounded-lg border p-3 transition-colors',
+                  party.active
+                    ? 'border-sky-600 bg-sky-50/70 ring-2 ring-sky-200 dark:border-sky-400 dark:bg-sky-950/40 dark:ring-sky-900'
+                    : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60'
+                )}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{party.name}</span>
+                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{party.role}</span>
+                </div>
+                <div className="mt-2.5 space-y-1.5 font-mono text-xs">
+                  {party.values.map((v) => (
+                    <div
+                      key={v.label}
+                      className={cn(
+                        'flex items-center justify-between gap-2 rounded border px-2.5 py-1.5',
+                        v.secret
+                          ? 'border-amber-300 bg-amber-50/70 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
+                          : 'border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200'
+                      )}
+                    >
+                      <span className="inline-flex items-center gap-1">
+                        {v.secret && <Lock className="h-3 w-3 shrink-0 text-amber-600 dark:text-amber-400" />}
+                        {v.label}
+                      </span>
+                      <span className="break-all text-right font-semibold">{v.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       )}
 

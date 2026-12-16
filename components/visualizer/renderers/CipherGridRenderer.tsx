@@ -14,13 +14,43 @@ interface Props {
 
 export default function CipherGridRenderer({ visual, detailLevel, instantMode }: Props) {
   const dur = instantMode ? 0 : 0.22;
+  const activeInput = visual.inputTokens.find((t) => t.state === 'active');
+  const activeOutput = visual.outputTokens.find((t) => t.state === 'active');
 
   return (
-    <div className="space-y-6" data-testid="cipher-grid-renderer">
+    <div className="space-y-5" data-testid="cipher-grid-renderer">
+      {/* Active Step Transformation Spotlight */}
+      {(activeInput || visual.formula) && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 dark:border-sky-800/80 dark:bg-sky-950/35">
+          {activeInput && activeOutput ? (
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span className="rounded border border-sky-600 bg-white px-2 py-1 font-bold text-sky-900 dark:border-sky-400 dark:bg-slate-950 dark:text-sky-100">
+                {activeInput.label}
+                {activeInput.sub ? ` (${activeInput.sub})` : ''}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+              <span className="rounded bg-white/80 px-2.5 py-1 font-medium text-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
+                {visual.formula || 'Transform'}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span className="rounded border border-emerald-600 bg-emerald-600 px-2 py-1 font-bold text-white dark:border-emerald-500 dark:bg-emerald-500">
+                {activeOutput.label}
+                {activeOutput.sub ? ` (${activeOutput.sub})` : ''}
+              </span>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 font-mono text-xs font-medium text-slate-700 dark:text-slate-200">
+              <ArrowRight className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+              <span>{visual.formula}</span>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Input -> Output Token Stream */}
       <div className="space-y-3">
         <div>
-          <div className="mb-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="mb-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
             Input Stream
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -30,9 +60,9 @@ export default function CipherGridRenderer({ visual, detailLevel, instantMode }:
                 layout={!instantMode}
                 transition={{ duration: dur }}
                 className={cn(
-                  'flex min-w-[2.5rem] flex-col items-center justify-center rounded-lg border px-2 py-1.5 font-mono text-sm transition-colors',
+                  'flex min-w-[2.6rem] flex-col items-center justify-center rounded-lg border px-2 py-1.5 font-mono text-sm transition-colors',
                   tok.state === 'active'
-                    ? 'border-sky-600 bg-sky-50 font-semibold text-sky-900 dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-100'
+                    ? 'border-sky-600 bg-sky-50 font-semibold text-sky-900 ring-2 ring-sky-200 dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-100 dark:ring-sky-900'
                     : tok.state === 'done'
                       ? 'border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                       : 'border-slate-200 bg-white text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'
@@ -49,13 +79,8 @@ export default function CipherGridRenderer({ visual, detailLevel, instantMode }:
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <ArrowRight className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
-          <span>{visual.formula ? visual.formula : 'Step-by-step transformation'}</span>
-        </div>
-
         <div>
-          <div className="mb-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="mb-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
             Output Stream
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -66,9 +91,9 @@ export default function CipherGridRenderer({ visual, detailLevel, instantMode }:
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: dur }}
                 className={cn(
-                  'flex min-w-[2.5rem] flex-col items-center justify-center rounded-lg border px-2 py-1.5 font-mono text-sm transition-colors',
+                  'flex min-w-[2.6rem] flex-col items-center justify-center rounded-lg border px-2 py-1.5 font-mono text-sm transition-colors',
                   tok.state === 'active'
-                    ? 'border-emerald-600 bg-emerald-50 font-semibold text-emerald-900 dark:border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-100'
+                    ? 'border-emerald-600 bg-emerald-50 font-semibold text-emerald-900 ring-2 ring-emerald-200 dark:border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-100 dark:ring-emerald-900'
                     : tok.state === 'done'
                       ? 'border-emerald-200 bg-emerald-50/40 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/20 dark:text-emerald-300'
                       : 'border-dashed border-slate-200 bg-slate-50 text-slate-400 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-600'
@@ -88,8 +113,8 @@ export default function CipherGridRenderer({ visual, detailLevel, instantMode }:
 
       {/* Operation Matrix / Key Square / Tableau */}
       {visual.grid && detailLevel !== 'overview' && (
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-          <div className="overflow-x-auto rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/70">
+        <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
+          <div className="min-w-0 max-w-full overflow-x-auto rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/70">
             <div className="mb-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
               {visual.grid.title}
             </div>
@@ -113,7 +138,7 @@ export default function CipherGridRenderer({ visual, detailLevel, instantMode }:
                 {visual.grid.cells.map((row, ri) => (
                   <tr key={ri}>
                     {visual.grid?.rowHeaders && (
-                      <th className="pr-2 text-right font-medium text-slate-500 dark:text-slate-400">
+                      <th className="whitespace-nowrap pr-2.5 text-right font-medium text-slate-500 dark:text-slate-400">
                         {visual.grid.rowHeaders[ri] ?? ''}
                       </th>
                     )}
@@ -142,7 +167,7 @@ export default function CipherGridRenderer({ visual, detailLevel, instantMode }:
           </div>
 
           {visual.secondaryGrid && (
-            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="min-w-0 max-w-full overflow-x-auto rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/70">
               <div className="mb-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
                 {visual.secondaryGrid.title}
               </div>

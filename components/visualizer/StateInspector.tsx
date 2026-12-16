@@ -18,15 +18,15 @@ export function StateInspector({ step, pseudocode, expanded }: StateInspectorPro
   return (
     <div className="space-y-4">
       <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/70">
+        <div className="min-w-0 rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/70">
           <div className="mb-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
             State Before Operation
           </div>
           <dl className="space-y-1 font-mono text-xs">
             {Object.entries(step.stateBefore).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-3">
-                <dt className="text-slate-500 dark:text-slate-400">{k}</dt>
-                <dd className="break-all text-right font-medium text-slate-900 dark:text-slate-100">
+                <dt className="shrink-0 text-slate-500 dark:text-slate-400">{k}</dt>
+                <dd className="min-w-0 break-all text-right font-medium text-slate-900 dark:text-slate-100">
                   {String(v)}
                 </dd>
               </div>
@@ -34,7 +34,7 @@ export function StateInspector({ step, pseudocode, expanded }: StateInspectorPro
           </dl>
         </div>
 
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50/40 p-3 dark:border-emerald-900/60 dark:bg-emerald-950/20">
+        <div className="min-w-0 rounded-lg border border-emerald-200 bg-emerald-50/40 p-3 dark:border-emerald-900/60 dark:bg-emerald-950/20">
           <div className="mb-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200">
             State After Operation
           </div>
@@ -53,15 +53,15 @@ export function StateInspector({ step, pseudocode, expanded }: StateInspectorPro
 
       {(expanded || Object.keys(step.derivedValues).length > 0) && (
         <div className="grid gap-3 md:grid-cols-2">
-          <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
+          <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
             <div className="mb-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
               Active Inputs &amp; Derived Values
             </div>
             <dl className="space-y-1 font-mono text-xs">
               {Object.entries({ ...step.activeInputs, ...step.derivedValues }).map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-3">
-                  <dt className="text-slate-500 dark:text-slate-400">{k}</dt>
-                  <dd className="break-all text-right text-slate-900 dark:text-slate-100">
+                  <dt className="shrink-0 text-slate-500 dark:text-slate-400">{k}</dt>
+                  <dd className="min-w-0 break-all text-right text-slate-900 dark:text-slate-100">
                     {String(v)}
                   </dd>
                 </div>
@@ -69,7 +69,7 @@ export function StateInspector({ step, pseudocode, expanded }: StateInspectorPro
             </dl>
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
+          <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
             <div className="mb-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
               Synchronized Pseudocode
             </div>

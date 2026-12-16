@@ -45,20 +45,23 @@ export const aesFullSpec: AlgorithmSpec = {
     { key: 'plaintext', label: '128-bit Plaintext (32 hex)', type: 'text', placeholder: FIPS_PLAINTEXT },
     { key: 'key', label: '128-bit Cipher Key (32 hex)', type: 'text', placeholder: FIPS_KEY },
   ],
-  defaultInputs: { plaintext: FIPS_PLAINTEXT, key: FIPS_KEY },
+  defaultInputs: {
+    plaintext: '00112233445566778899AABBCCDDEEFF',
+    key: '000102030405060708090A0B0C0D0E0F',
+  },
   presets: [
     {
-      name: 'FIPS 197 Appendix B Vector',
-      description: 'Official NIST AES-128 test vector → 3925841D...0B32',
-      values: { plaintext: FIPS_PLAINTEXT, key: FIPS_KEY },
-    },
-    {
-      name: 'FIPS 197 Appendix C.1',
-      description: '00112233445566778899AABBCCDDEEFF',
+      name: 'FIPS 197 Appendix C.1 (Sequential)',
+      description: 'Sequential bytes make Round 0 XOR easy to trace by hand',
       values: {
         plaintext: '00112233445566778899AABBCCDDEEFF',
         key: '000102030405060708090A0B0C0D0E0F',
       },
+    },
+    {
+      name: 'FIPS 197 Appendix B Vector',
+      description: 'Official NIST AES-128 test vector → 3925841D...0B32',
+      values: { plaintext: FIPS_PLAINTEXT, key: FIPS_KEY },
     },
   ],
   generateExample: () => ({
@@ -288,10 +291,10 @@ export const aesKeyExpansionSpec: AlgorithmSpec = {
   order: 7,
   purpose: 'Expands a 128-bit key (4 words) into 44 32-bit words (11 round keys) using RotWord, SubWord, Rcon, and XOR.',
   fields: [{ key: 'key', label: '128-bit Cipher Key (32 hex)', type: 'text', placeholder: FIPS_KEY }],
-  defaultInputs: { key: FIPS_KEY },
+  defaultInputs: { key: '000102030405060708090A0B0C0D0E0F' },
   presets: [
+    { name: 'Sequential Key (00..0F)', description: 'Clean sequential bytes to trace RotWord, SubWord & Rcon', values: { key: '000102030405060708090A0B0C0D0E0F' } },
     { name: 'FIPS 197 Key', description: '2B7E1516...09CF4F3C → 44 words', values: { key: FIPS_KEY } },
-    { name: 'Sequential Key', description: '00010203...0C0D0E0F', values: { key: '000102030405060708090A0B0C0D0E0F' } },
   ],
   generateExample: () => ({ key: '0F1571C947D9E8590CB7ADD6AF7F6798' }),
   legend: AES_LEGEND,
@@ -426,9 +429,10 @@ export const aesSubBytesSpec: AlgorithmSpec = {
   category: 'AES',
   order: 8,
   purpose: 'Applies the invertible 8-bit Rijndael S-box independently to each of the 16 bytes in the 4×4 AES state matrix.',
-  fields: [{ key: 'state', label: '16-Byte State Matrix (32 hex, column-major)', type: 'text', placeholder: DEFAULT_STATE_HEX }],
-  defaultInputs: { state: DEFAULT_STATE_HEX },
+  fields: [{ key: 'state', label: '16-Byte State Matrix (32 hex, column-major)', type: 'text', placeholder: '000102030405060708090A0B0C0D0E0F' }],
+  defaultInputs: { state: '000102030405060708090A0B0C0D0E0F' },
   presets: [
+    { name: 'Sequential Bytes (00..0F)', description: 'Trace SBox[00]=63, SBox[01]=7C, SBox[02]=77...', values: { state: '000102030405060708090A0B0C0D0E0F' } },
     { name: 'FIPS 197 Round 1 Input', description: 'State after initial AddRoundKey', values: { state: DEFAULT_STATE_HEX } },
     { name: 'Zero Matrix', description: 'Shows SBox[0x00] = 0x63 everywhere', values: { state: '00000000000000000000000000000000' } },
   ],
@@ -517,11 +521,11 @@ export const aesShiftRowsSpec: AlgorithmSpec = {
   category: 'AES',
   order: 9,
   purpose: 'Cyclically shifts each row of the 4×4 AES state matrix left by its row index (0, 1, 2, 3 bytes).',
-  fields: [{ key: 'state', label: '16-Byte State Matrix (32 hex)', type: 'text', placeholder: 'D42711AEE0BF98F1B8B45DE51E415230' }],
-  defaultInputs: { state: 'D42711AEE0BF98F1B8B45DE51E415230' },
+  fields: [{ key: 'state', label: '16-Byte State Matrix (32 hex)', type: 'text', placeholder: '00010203101112132021222330313233' }],
+  defaultInputs: { state: '00010203101112132021222330313233' },
   presets: [
+    { name: 'Row/Col Indexed (00..33)', description: 'Low digit = row, high digit = column — makes shifts obvious!', values: { state: '00010203101112132021222330313233' } },
     { name: 'FIPS 197 Round 1 After SubBytes', description: 'Shows 0, 1, 2, 3 byte cyclic shifts', values: { state: 'D42711AEE0BF98F1B8B45DE51E415230' } },
-    { name: 'Index Pattern', description: 'Distinct bytes 00..0F to trace exact movement', values: { state: '000102030405060708090A0B0C0D0E0F' } },
   ],
   generateExample: () => ({ state: '00010203101112132021222330313233' }),
   legend: AES_LEGEND,
@@ -608,7 +612,7 @@ export const aesMixColumnsSpec: AlgorithmSpec = {
   defaultInputs: { state: 'D4BF5D30E0B452AEB84111F11E2798E5' },
   presets: [
     { name: 'FIPS 197 Round 1 Column Mix', description: 'D4 BF 5D 30 → 04 66 81 E5', values: { state: 'D4BF5D30E0B452AEB84111F11E2798E5' } },
-    { name: 'Identity Test', description: '01 00 00 00 column shows matrix coefficients 02 01 01 03', values: { state: '01000000020000000300000000000000' } },
+    { name: 'Simple Basis Test (01 00 00 00)', description: 'Column [01,00,00,00] directly reveals matrix multipliers 02 01 01 03', values: { state: '01000000020000000300000000000000' } },
   ],
   generateExample: () => ({ state: 'DB135345F20A225C01010101C6C6C6C6' }),
   legend: AES_LEGEND,
@@ -703,14 +707,22 @@ export const aesAddRoundKeySpec: AlgorithmSpec = {
   order: 11,
   purpose: 'Combines the 4×4 state matrix with the 4×4 round key matrix via bytewise XOR—the only step directly introducing key bits.',
   fields: [
-    { key: 'state', label: '16-Byte State Matrix (32 hex)', type: 'text', placeholder: '046681E5E0CB199A48F8D37A2806264C' },
-    { key: 'roundKey', label: '16-Byte Round Key (32 hex)', type: 'text', placeholder: 'A0FAFE1788542CB123A339392A6C7605' },
+    { key: 'state', label: '16-Byte State Matrix (32 hex)', type: 'text', placeholder: '00112233445566778899AABBCCDDEEFF' },
+    { key: 'roundKey', label: '16-Byte Round Key (32 hex)', type: 'text', placeholder: '000102030405060708090A0B0C0D0E0F' },
   ],
   defaultInputs: {
-    state: '046681E5E0CB199A48F8D37A2806264C',
-    roundKey: 'A0FAFE1788542CB123A339392A6C7605',
+    state: '00112233445566778899AABBCCDDEEFF',
+    roundKey: '000102030405060708090A0B0C0D0E0F',
   },
   presets: [
+    {
+      name: 'Simple Sequential XOR (FIPS C.1)',
+      description: 'Easy mental check: 00⊕00=00, 11⊕01=10, 22⊕02=20',
+      values: {
+        state: '00112233445566778899AABBCCDDEEFF',
+        roundKey: '000102030405060708090A0B0C0D0E0F',
+      },
+    },
     {
       name: 'FIPS 197 Round 1 End',
       description: 'MixColumns output XOR Round Key K₁',
