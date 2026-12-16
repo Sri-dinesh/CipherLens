@@ -1,0 +1,6 @@
+{
+  "name": "CipherLens",
+  "description": "Interactive, step-by-step educational visualizations for 56 Information Security and Cryptography algorithms across five university curriculum units.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
