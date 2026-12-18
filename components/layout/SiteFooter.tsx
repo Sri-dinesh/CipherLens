@@ -29,6 +29,18 @@ export function SiteFooter() {
           <p className="text-xs leading-relaxed text-stone-500 dark:text-zinc-500">
             Educational notice: Visualizations use readable parameters and transparent step states for instruction. Never use legacy ciphers or teaching implementations to protect production secrets.
           </p>
+          <p className="text-xs text-stone-600 dark:text-zinc-400">
+            Made by{' '}
+            <a
+              href="https://github.com/Sri-dinesh"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#0f3d33] hover:underline underline-offset-4 dark:text-[#d9a452]"
+            >
+              sridinesh
+            </a>{' '}
+            for learners &amp; cryptography students.
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs shrink-0">
