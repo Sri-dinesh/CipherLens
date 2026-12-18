@@ -1,34 +1,14 @@
 'use client';
 
 import React from 'react';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { HeroObservatory } from './HeroObservatory';
+import ScrollTransformationSection from './ScrollTransformationSection';
 import { SyllabusDirectory, SyllabusUnitPreview } from './SyllabusDirectory';
 import { WorkspaceDetailsSection } from './WorkspaceDetailsSection';
 import { ContinueLearningBanner } from './ContinueLearningBanner';
-
-const ScrollTransformationSection = dynamic(
-  () => import('./ScrollTransformationSection'),
-  {
-    loading: () => (
-      <section className="border-b border-stone-200 py-20 lg:py-28 dark:border-zinc-800">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-3">
-            <div className="text-xs font-medium text-[#8a5d19] dark:text-[#d9a452]">
-              Three layers of inspection
-            </div>
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#0f2922] sm:text-4xl dark:text-zinc-50">
-              Don’t just get the answer. Watch it take shape.
-            </h2>
-          </div>
-        </div>
-      </section>
-    ),
-  }
-);
 
 interface Props {
   units: SyllabusUnitPreview[];
