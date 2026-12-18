@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ListChecks, ShieldAlert } from 'lucide-react';
+import { PLAIN_ALGORITHM_GUIDES } from '@/lib/algorithms/plainGuides';
 import { getAlgorithmBySlug } from '@/lib/algorithms/registry';
 import { AlgorithmSpec, ExecutionOutput } from '@/lib/algorithms/types';
 import { getGlossaryById } from '@/lib/seo/glossary';
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function AlgorithmReferenceArticle({ spec, execution }: Props) {
+  const plainGuide = PLAIN_ALGORITHM_GUIDES[spec.slug];
   const refMeta = getAlgorithmReferenceMeta(spec.slug, spec.unitId);
   const prerequisiteSpecs = refMeta.prerequisites
     .map((slug) => getAlgorithmBySlug(slug))
@@ -36,11 +38,84 @@ export function AlgorithmReferenceArticle({ spec, execution }: Props) {
 
   return (
     <article
-      aria-labelledby="guide-heading"
+      aria-labelledby="simple-working-heading"
       className="mx-auto max-w-[1380px] border-t border-stone-200 px-4 py-12 sm:px-6 lg:px-8 dark:border-zinc-800"
     >
-      <div className="max-w-4xl space-y-10">
-        <section id="definition" className="scroll-mt-24 space-y-3">
+      <div className="max-w-4xl space-y-12">
+        {plainGuide && (
+          <section
+            id="how-it-works"
+            aria-labelledby="simple-working-heading"
+            className="scroll-mt-24 space-y-6"
+          >
+            <div className="space-y-2.5">
+              <div className="text-xs font-semibold text-[#8a5d19] dark:text-[#d9a452]">
+                {spec.unitTitle} · Plain-English guide
+              </div>
+              <h2
+                id="simple-working-heading"
+                className="font-display text-2xl font-semibold tracking-tight text-[#0f2922] sm:text-3xl dark:text-zinc-50"
+                style={{ textWrap: 'balance' }}
+              >
+                How {spec.name} works
+              </h2>
+              <p className="text-base leading-relaxed text-stone-700 dark:text-zinc-200">
+                {plainGuide.overview}
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-stone-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/60">
+              <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-[#0f2922] dark:text-zinc-50">
+                <ListChecks className="h-4 w-4 shrink-0 text-[#0f3d33] dark:text-[#d9a452]" />
+                <span>Step-by-step flow</span>
+              </h3>
+              <ol className="mt-4 space-y-3">
+                {plainGuide.howItWorks.map((stepText, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3.5 text-sm leading-relaxed text-stone-700 dark:text-zinc-300"
+                  >
+                    <span className="mt-0.5 shrink-0 font-mono text-xs font-semibold text-[#0f3d33] tabular-nums dark:text-[#d9a452]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{stepText}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {plainGuide.rules.length > 0 && (
+              <div
+                aria-label="Important rules and conditions"
+                className="rounded-lg border border-[#d9a452]/55 bg-[#fdf8ed] p-5 sm:p-6 dark:border-[#d9a452]/35 dark:bg-[#231b0e]/55"
+              >
+                <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-[#0f2922] dark:text-zinc-50">
+                  <ShieldAlert className="h-4 w-4 shrink-0 text-[#8a5d19] dark:text-[#d9a452]" />
+                  <span>Important rules to remember</span>
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {plainGuide.rules.map((rule) => (
+                    <li
+                      key={rule.title}
+                      className="text-sm leading-relaxed text-stone-800 dark:text-zinc-200"
+                    >
+                      <strong className="font-semibold text-[#0f2922] dark:text-zinc-50">
+                        {rule.title}:
+                      </strong>{' '}
+                      <span className="text-stone-700 dark:text-zinc-300">{rule.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <p className="rounded-lg border border-stone-200 bg-[#f5f4ef] px-4 py-3 text-sm leading-relaxed text-[#0f2922] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+              <strong className="font-semibold">Quick summary:</strong> {plainGuide.keyTakeaway}
+            </p>
+          </section>
+        )}
+
+        <section id="definition" className="scroll-mt-24 space-y-3 border-t border-stone-200 pt-8 dark:border-zinc-800">
           <div className="text-xs font-semibold text-[#8a5d19] dark:text-[#d9a452]">
             {spec.unitTitle} · {spec.category}
           </div>
@@ -48,7 +123,7 @@ export function AlgorithmReferenceArticle({ spec, execution }: Props) {
             id="guide-heading"
             className="font-display text-2xl font-semibold tracking-tight text-[#0f2922] sm:text-3xl dark:text-zinc-50"
           >
-            How {spec.name} works
+            Technical background &amp; complexity
           </h2>
           <p className="text-sm leading-relaxed text-stone-700 dark:text-zinc-300">
             {spec.supporting.theory}

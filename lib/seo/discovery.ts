@@ -93,6 +93,97 @@ export function buildSitemapEntries(): MetadataRoute.Sitemap {
   return [...staticEntries, ...unitEntries, ...algorithmEntries];
 }
 
+export const SEARCH_AND_BROWSER_BOTS: string[] = [
+  'Googlebot',
+  'Googlebot-Image',
+  'Googlebot-Video',
+  'Google-InspectionTool',
+  'GoogleOther',
+  'Storebot-Google',
+  'Bingbot',
+  'msnbot',
+  'BingPreview',
+  'adidxbot',
+  'Bravebot',
+  'BraveSearchBot',
+  'DuckDuckBot',
+  'Applebot',
+  'EcosiaBot',
+  'Qwantify',
+  'MojeekBot',
+  'KagiBot',
+  'StartpageBot',
+  'SeznamBot',
+  'Yandex',
+  'YandexBot',
+  'YandexImages',
+  'Baiduspider',
+  'Sogou web spider',
+  'NaverBot',
+  'Yeti',
+  'Daum',
+  'PetalBot',
+  'Slurp',
+  'Teoma',
+  'marginalia-bot',
+];
+
+export const AI_AND_LLM_BOTS: string[] = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'Google-Extended',
+  'ClaudeBot',
+  'Claude-Web',
+  'Claude-SearchBot',
+  'Claude-User',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Applebot-Extended',
+  'DuckAssistBot',
+  'MistralAI-User',
+  'cohere-ai',
+  'cohere-training-data-crawler',
+  'Meta-ExternalAgent',
+  'Meta-ExternalFetcher',
+  'FacebookBot',
+  'GrokBot',
+  'xAI-Bot',
+  'Amazonbot',
+  'YouBot',
+  'ExaBot',
+  'PhindBot',
+  'TavilyBot',
+  'AndiBot',
+  'LinkupBot',
+  'CCBot',
+  'Bytespider',
+  'TikTokSpider',
+  'Diffbot',
+  'Timpibot',
+  'OMGili',
+];
+
+export const SOCIAL_AND_ARCHIVE_BOTS: string[] = [
+  'ia_archiver',
+  'archive.org_bot',
+  'Twitterbot',
+  'LinkedInBot',
+  'facebookexternalhit',
+  'Slackbot',
+  'Discordbot',
+  'WhatsApp',
+  'TelegramBot',
+  'redditbot',
+];
+
+export const ALL_EXPLICIT_BOTS: string[] = [
+  ...SEARCH_AND_BROWSER_BOTS,
+  ...AI_AND_LLM_BOTS,
+  ...SOCIAL_AND_ARCHIVE_BOTS,
+];
+
 export function buildRobotsConfig(): MetadataRoute.Robots {
   const preview = isPreviewDeployment();
   const sitemapUrl = absoluteUrl('/sitemap.xml');
@@ -113,6 +204,18 @@ export function buildRobotsConfig(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
+        allow: '/',
+      },
+      {
+        userAgent: SEARCH_AND_BROWSER_BOTS,
+        allow: '/',
+      },
+      {
+        userAgent: AI_AND_LLM_BOTS,
+        allow: '/',
+      },
+      {
+        userAgent: SOCIAL_AND_ARCHIVE_BOTS,
         allow: '/',
       },
     ],

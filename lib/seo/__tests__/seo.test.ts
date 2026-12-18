@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ALL_ALGORITHMS, CURRICULUM_UNITS, getAlgorithmBySlug } from '@/lib/algorithms/registry';
 import {
+  ALL_EXPLICIT_BOTS,
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildRobotsConfig,
@@ -36,7 +37,7 @@ test('site config resolves canonical production URL and Google verification toke
   );
 });
 
-test('nothing blocks indexing in production or default builds while preview branches stay protected', () => {
+test('nothing blocks indexing in production or default builds while explicit browser and LLM bots are allowed', () => {
   const originalVercelEnv = process.env.VERCEL_ENV;
   try {
     delete process.env.VERCEL_ENV;
@@ -46,9 +47,39 @@ test('nothing blocks indexing in production or default builds while preview bran
 
     const robotsConfig = buildRobotsConfig();
     assert.ok(Array.isArray(robotsConfig.rules));
-    const firstRule = (robotsConfig.rules as { allow?: string; disallow?: string }[])[0];
-    assert.equal(firstRule.allow, '/');
-    assert.equal(firstRule.disallow, undefined);
+    const rules = robotsConfig.rules as { userAgent?: string | string[]; allow?: string; disallow?: string }[];
+    assert.equal(rules[0].userAgent, '*');
+    assert.equal(rules[0].allow, '/');
+    assert.equal(rules[0].disallow, undefined);
+
+    const coveredAgents = new Set<string>();
+    for (const rule of rules) {
+      assert.equal(rule.allow, '/');
+      assert.equal(rule.disallow, undefined);
+      const agents = Array.isArray(rule.userAgent) ? rule.userAgent : rule.userAgent ? [rule.userAgent] : [];
+      for (const agent of agents) {
+        coveredAgents.add(agent);
+      }
+    }
+
+    for (const requiredBot of [
+      'Googlebot',
+      'Bingbot',
+      'Bravebot',
+      'DuckDuckBot',
+      'Applebot',
+      'GPTBot',
+      'OAI-SearchBot',
+      'ChatGPT-User',
+      'ClaudeBot',
+      'PerplexityBot',
+      'Google-Extended',
+      'CCBot',
+      'ia_archiver',
+    ]) {
+      assert.ok(coveredAgents.has(requiredBot), `Missing crawler user-agent: ${requiredBot}`);
+    }
+    assert.ok(ALL_EXPLICIT_BOTS.length >= 50);
 
     process.env.VERCEL_ENV = 'preview';
     const previewRobots = buildRobotsDirective(false) as { index?: boolean };
